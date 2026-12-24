@@ -2,9 +2,8 @@
   <div class="settings-view">
     <!-- 顶部返回导航 -->
     <div class="settings-header">
-      <button class="back-btn" @click="$emit('back')">
+      <button class="back-btn" @click="$emit('back')" title="返回">
         <ArrowLeft :size="16" />
-        <span>返回剪贴板</span>
       </button>
       <h2 class="view-title">应用偏好与设置</h2>
     </div>
@@ -30,7 +29,7 @@
               </div>
               <div class="pref-info">
                 <span class="pref-title">开机自动启动</span>
-                <span class="pref-desc">系统开机或登录后自动启动 GoClip 并开启剪贴板监听</span>
+                <span class="pref-desc">系统开机或登录后自动启动并开启剪贴板监听</span>
               </div>
             </div>
             <div class="pref-action">
@@ -76,7 +75,7 @@
               </div>
               <div class="pref-info">
                 <span class="pref-title">快捷键唤醒</span>
-                <span class="pref-desc">在任意第三方应用程序中按下该组合键，快速呼出或隐藏 GoClip 主窗口</span>
+                <span class="pref-desc">在任意第三方应用程序中按下该组合键，快速呼出或隐藏主窗口</span>
               </div>
             </div>
             <div class="pref-action hotkey-action-col">
@@ -490,18 +489,20 @@ const handleClearAll = () => {
 }
 
 .back-btn {
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  justify-content: center;
+  padding: 0;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
-  font-size: 13px;
-  font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
+  flex-shrink: 0;
 }
 
 .back-btn:hover {
@@ -665,15 +666,17 @@ input:checked + .slider:before {
 }
 
 .hotkey-card-item {
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
 }
 
 .hotkey-action-col {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 10px;
-  flex-shrink: 0;
+  padding-left: 44px;
 }
 
 .hotkey-display-wrap {

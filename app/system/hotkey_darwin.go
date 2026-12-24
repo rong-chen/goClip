@@ -23,13 +23,14 @@ var (
 )
 
 //export goHotkeyTriggered
+// goHotkeyTriggered 接收 macOS Carbon 热键回调并在独立协程中执行，避免阻塞主线程消息循环
 func goHotkeyTriggered() {
 	darwinCallbackMu.Lock()
 	cb := darwinCallback
 	darwinCallbackMu.Unlock()
 
 	if cb != nil {
-		cb()
+		go cb()
 	}
 }
 

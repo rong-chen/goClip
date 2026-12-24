@@ -36,20 +36,30 @@ static NSWindow *findMainWindow(void) {
 }
 
 int isMacWindowFrontAndActive(void) {
-    if ([NSApp isHidden]) {
-        return 0;
+    __block int result = 0;
+    void (^checkBlock)(void) = ^{
+        if ([NSApp isHidden] || ![NSApp isActive]) {
+            result = 0;
+            return;
+        }
+        NSWindow *mainWindow = findMainWindow();
+        if (mainWindow == nil) {
+            result = 0;
+            return;
+        }
+        if (![mainWindow isVisible] || [mainWindow isMiniaturized]) {
+            result = 0;
+            return;
+        }
+        result = 1;
+    };
+
+    if ([NSThread isMainThread]) {
+        checkBlock();
+    } else {
+        dispatch_sync(dispatch_get_main_queue(), checkBlock);
     }
-    if (![NSApp isActive]) {
-        return 0;
-    }
-    NSWindow *mainWindow = findMainWindow();
-    if (mainWindow == nil) {
-        return 0;
-    }
-    if (![mainWindow isVisible] || [mainWindow isMiniaturized]) {
-        return 0;
-    }
-    return 1;
+    return result;
 }
 
 static void bringMainWindowToFront(void) {
@@ -130,13 +140,13 @@ static void hookAppDelegateReopen(void) {
         NSStatusBarButton *button = self.statusItem.button;
         if (button != nil) {
             button.image = image;
-            button.toolTip = @"GoClip";
+            button.toolTip = @"剪贴板";
             button.target = self;
             button.action = @selector(onButtonClick:);
             [button sendActionOn:(NSEventMaskLeftMouseUp | NSEventMaskRightMouseUp)];
         }
 
-        self.trayMenu = [[NSMenu alloc] initWithTitle:@"GoClip"];
+        self.trayMenu = [[NSMenu alloc] initWithTitle:@"剪贴板"];
 
         NSMenuItem *toggleItem = [[NSMenuItem alloc] initWithTitle:@"显示或隐藏窗口" action:@selector(onMenuToggle:) keyEquivalent:@""];
         toggleItem.target = self;
@@ -148,7 +158,7 @@ static void hookAppDelegateReopen(void) {
 
         [self.trayMenu addItem:[NSMenuItem separatorItem]];
 
-        NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:@"退出 GoClip" action:@selector(onMenuQuit:) keyEquivalent:@"q"];
+        NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:@"退出剪贴板" action:@selector(onMenuQuit:) keyEquivalent:@"q"];
         quitItem.target = self;
         [self.trayMenu addItem:quitItem];
 

@@ -5,8 +5,7 @@
         <ClipboardList :size="17" />
       </div>
       <div class="brand-text">
-        <span class="title">GoClip</span>
-        <span class="badge">AES-256 加密</span>
+        <span class="title">剪贴板</span>
       </div>
     </div>
 

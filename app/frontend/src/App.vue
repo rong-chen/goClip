@@ -1,9 +1,8 @@
 <template>
   <div class="app-layout">
-    <!-- macOS 专属一体化同色顶栏：消除系统灰色标题栏色差，并给红绿灯留出完美位置 (Windows下自适应隐藏) -->
+    <!-- macOS 专属一体化同色顶栏 -->
     <div v-if="isMac" class="window-topbar">
       <div class="traffic-light-pad"></div>
-      <div class="window-title">GoClip - 本地加密剪贴板</div>
     </div>
 
     <!-- 视图 1: 设置页面 (独立完整配置页，不用弹窗) -->

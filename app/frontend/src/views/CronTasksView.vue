@@ -2,9 +2,8 @@
   <div class="cron-view">
     <!-- 顶部导航 -->
     <div class="view-header">
-      <button class="back-btn" @click="$emit('back')">
+      <button class="back-btn" @click="$emit('back')" title="返回">
         <ArrowLeft :size="16" />
-        <span>返回剪贴板</span>
       </button>
       <h2 class="view-title">定时任务调度</h2>
       <button class="btn btn-primary-sm" @click="openCreateModal">
@@ -595,16 +594,20 @@ const formatTime = (ts) => {
 }
 
 .back-btn {
-  display: flex;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  justify-content: center;
+  padding: 0;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-sm);
   color: #fff;
-  font-size: 13px;
   cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
 }
 
 .back-btn:hover {

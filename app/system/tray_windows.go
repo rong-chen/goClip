@@ -169,7 +169,7 @@ func winTrayProc(hWnd uintptr, msg uint32, wParam, lParam uintptr) uintptr {
 			if hMenu != 0 {
 				titleStr, _ := syscall.UTF16PtrFromString("显示主窗口")
 				settingsStr, _ := syscall.UTF16PtrFromString("设置")
-				quitStr, _ := syscall.UTF16PtrFromString("退出 GoClip")
+				quitStr, _ := syscall.UTF16PtrFromString("退出剪贴板")
 
 				appendMenuW.Call(hMenu, MF_STRING, ID_TRAY_SHOW, uintptr(unsafe.Pointer(titleStr)))
 				appendMenuW.Call(hMenu, MF_STRING, ID_TRAY_SETTINGS, uintptr(unsafe.Pointer(settingsStr)))
@@ -272,7 +272,7 @@ func InitTray(handler TrayHandler) {
 		nid.UCallbackMessage = WM_TRAY
 		nid.HIcon = hIcon
 
-		tipStr := "GoClip - 剪贴板历史"
+		tipStr := "剪贴板"
 		tipChars, _ := syscall.UTF16FromString(tipStr)
 		copy(nid.SzTip[:], tipChars)
 

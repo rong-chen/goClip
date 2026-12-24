@@ -7,8 +7,8 @@ extern void goHotkeyTriggered();
 
 static OSStatus hotKeyHandler(EventHandlerCallRef nextHandler, EventRef anEvent, void *userData) {
     EventHotKeyID hkID;
-    GetEventParameter(anEvent, kEventParamDirectObject, typeEventHotKeyID, NULL, sizeof(hkID), NULL, &hkID);
-    if (hkID.signature == 'GCLP') {
+    OSStatus status = GetEventParameter(anEvent, kEventParamDirectObject, typeEventHotKeyID, NULL, sizeof(hkID), NULL, &hkID);
+    if (status == noErr && hkID.signature == 'GCLP') {
         goHotkeyTriggered();
     }
     return noErr;

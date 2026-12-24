@@ -17,7 +17,7 @@ func main() {
 	app := NewApp()
 
 	err := wails.Run(&options.App{
-		Title:             "GoClip - 本地加密剪贴板",
+		Title:             "剪贴板",
 		Width:             960,
 		Height:            680,
 		MinWidth:          800,
@@ -39,8 +39,8 @@ func main() {
 			WebviewIsTransparent: false,
 			WindowIsTranslucent:  false,
 			About: &mac.AboutInfo{
-				Title:   "GoClip 剪贴板",
-				Message: "本地 AES-256 加密存储，支持快捷键唤醒与系统菜单栏静默常驻",
+				Title:   "剪贴板",
+				Message: "支持快捷键唤醒与系统菜单栏静默常驻",
 			},
 		},
 		// Windows 专属优化：启用 Windows 10/11 原生深色暗黑主题标题栏与原生缩放拖拽
